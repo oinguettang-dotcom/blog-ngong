@@ -14,5 +14,12 @@
     "categories": ["PowerShell", "Automatisation"],
     "summary": "Séparer la configuration de la logique d'exécution avec des fichiers .psd1, des logs JSONL et des manifestes SHA-256.",
     "file": "powershell-idempotent-audit.md"
+  },
+  {
+    "slug": "Guide Microsoft Intune pour Windows",
+    "title": "Microsoft Entra Join et Microsoft Entra hybrid join",
+    "date": "26 décembre 2026",
+    "categories": ["Hybrid","Entra ID","Intune"],
+    "summary": "fournit un modèle de déploiement et d’exploitation pour un parc Windows mêlant les deux modes d’identité.",
+    "file": "microsoft_intune_windows_entra_et_hybrid_join.md"
   }
-]
