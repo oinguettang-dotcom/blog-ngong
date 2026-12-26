@@ -1,56 +1,112 @@
-# 1. Créer le sous-dossier articles
-New-Item -ItemType Directory -Path ".\articles" -Force | Out-Null
-
-# 2. Créer vercel.json
-@'
-{
-  "cleanUrls": true,
-  "headers": [
-    {
-      "source": "/articles/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Technique — OI NGUETTA NGUETTA</title>
+  <meta name="description" content="Articles techniques, labs et veille sur Active Directory, Entra ID, Azure, cybersécurité et automatisation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { surface: '#F7F5F4', burgundy: '#6B162C', gold: '#B38B22', ink: '#1A181B', muted: '#5E565B', line: '#E6E1DF' },
+          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] }
+        }
+      }
     }
-  ]
-}
-'@ | Set-Content -Path ".\vercel.json" -Encoding UTF8
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body class="bg-white text-ink antialiased">
+  <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#" onclick="showList();return false;" class="font-display text-sm font-semibold uppercase tracking-[0.16em] hover:text-burgundy">Blog · OI NGUETTA NGUETTA</a>
+      <nav class="flex items-center gap-6 text-sm text-muted">
+        <a href="#" onclick="showList();return false;" class="hover:text-ink">Articles</a>
+        <a href="https://portfolio-ngong.vercel.app/" class="rounded-full border border-burgundy/40 px-4 py-1.5 text-burgundy hover:bg-burgundy hover:text-white">← Portfolio</a>
+      </nav>
+    </div>
+  </header>
 
-# 3. Créer articles.json
-@'
-[
-  {
-    "slug": "ad-entra-id-tiering",
-    "title": "Architecture Active Directory & Entra ID : isolation Tier 0/1/2",
-    "date": "26 décembre 2026",
-    "categories": ["Active Directory", "Entra ID", "Cybersécurité"],
-    "summary": "Comment structurer une forêt AD multi-filiales, déployer des PAW et réduire la surface d'attaque sans casser l'exploitation quotidienne.",
-    "file": "ad-entra-id-tiering.md"
-  },
-  {
-    "slug": "powershell-idempotent-audit",
-    "title": "Automatiser ses audits AD avec PowerShell idempotent (.psd1 & -WhatIf)",
-    "date": "20 décembre 2026",
-    "categories": ["PowerShell", "Automatisation"],
-    "summary": "Séparer la configuration de la logique d'exécution avec des fichiers .psd1, des logs JSONL et des manifestes SHA-256.",
-    "file": "powershell-idempotent-audit.md"
-  }
-]
-'@ | Set-Content -Path ".\articles.json" -Encoding UTF8
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <section id="list-view">
+          <p class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-burgundy mb-2">Notes de terrain · Labs</p>
+          <h1 class="font-display text-3xl font-semibold mb-8">Cloud Hybride, Cybersécurité &amp; Automatisation</h1>
+          <div id="articles-list" class="space-y-6"></div>
+        </section>
+        <article id="detail-view" class="hidden rounded-2xl border border-line bg-white p-8">
+          <button onclick="showList()" class="mb-5 text-sm font-medium text-burgundy hover:underline">← Retour aux articles</button>
+          <div id="detail-meta" class="mb-3 text-xs uppercase tracking-wider text-muted"></div>
+          <h1 id="detail-title" class="font-display text-3xl font-semibold mb-6"></h1>
+          <div id="detail-body" class="space-y-4 leading-relaxed text-ink/90"></div>
+        </article>
+      </div>
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <h2 class="font-display text-sm font-semibold uppercase tracking-wider mb-3">Rechercher</h2>
+          <input id="search" type="text" placeholder="Entra ID, PowerShell..." class="w-full rounded-lg border border-line bg-white px-4 py-2 text-sm focus:border-burgundy focus:outline-none" />
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <h2 class="font-display text-sm font-semibold uppercase tracking-wider mb-3">Catégories</h2>
+          <div id="cats" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <h2 class="font-display text-sm font-semibold uppercase tracking-wider mb-3">Récents</h2>
+          <ul id="recent" class="space-y-3 text-sm"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
 
-# 4. Créer le premier article Markdown
-@'
-En infrastructure hybride, la sécurité d'un domaine Active Directory repose avant tout sur la **séparation des privilèges**.
-
-## 1. Pourquoi isoler le Tier 0 ?
-Les contrôleurs de domaine, serveurs AD CS et comptes `Domain Admins` ne doivent jamais s'authentifier depuis un poste utilisateur standard.
-
-## 2. Bonnes pratiques clés
-- Mettre en place des **PAW (Privileged Access Workstations)** dédiées au Tier 0.
-- Utiliser des **gMSA** pour les services et éliminer les mots de passe statiques.
-- Auditer régulièrement la posture avec **PingCastle** et corréler les événements dans **Wazuh**.
-
-> La sécurité reproductible commence par un modèle simple et documenté.
-'@ | Set-Content -Path ".\articles\ad-entra-id-tiering.md" -Encoding UTF8
-
-# 5. Créer le fichier index.html vide et l'ouvrir dans le Bloc-notes pour coller le code HTML
-New-Item -ItemType File -Path ".\index.html" -Force | Out-Null
-notepad ".\index.html"
+  <script>
+    let articles = [], cat = 'all', q = '';
+    async function boot() {
+      articles = await (await fetch('./articles.json')).json();
+      renderCats(); renderRecent(); renderList();
+      const s = new URLSearchParams(location.search).get('article');
+      if (s) openArticle(s);
+    }
+    function renderCats() {
+      const set = new Set(articles.flatMap(a => a.categories));
+      document.getElementById('cats').innerHTML = ['all', ...set].map(c =>
+        `<button onclick="setCat('${c}')" class="rounded-full border px-3 py-1 text-xs ${cat===c?'bg-burgundy text-white border-burgundy':'bg-white border-line text-muted'}">${c==='all'?'Toutes':c}</button>`
+      ).join('');
+    }
+    function renderRecent() {
+      document.getElementById('recent').innerHTML = articles.slice(0,5).map(a =>
+        `<li><a href="?article=${a.slug}" onclick="openArticle('${a.slug}');return false;" class="font-medium hover:text-burgundy block">${a.title}</a><span class="text-xs text-muted">${a.date}</span></li>`
+      ).join('');
+    }
+    function renderList() {
+      const rows = articles.filter(a => (cat==='all'||a.categories.includes(cat)) && (!q || (a.title+a.summary+a.categories.join(' ')).toLowerCase().includes(q)));
+      document.getElementById('articles-list').innerHTML = rows.length ? rows.map(a =>
+        `<article class="rounded-2xl border border-line bg-surface p-7"><div class="text-xs font-semibold uppercase text-burgundy mb-2">${a.categories.join(' · ')} · <span class="text-muted font-normal">${a.date}</span></div><h2 class="font-display text-xl font-semibold mb-2"><a href="?article=${a.slug}" onclick="openArticle('${a.slug}');return false;" class="hover:text-burgundy">${a.title}</a></h2><p class="text-sm text-muted mb-4">${a.summary}</p><a href="?article=${a.slug}" onclick="openArticle('${a.slug}');return false;" class="text-sm font-semibold text-burgundy hover:underline">Lire l'article »</a></article>`
+      ).join('') : '<p class="text-sm text-muted">Aucun article trouvé.</p>';
+    }
+    async function openArticle(slug) {
+      const a = articles.find(x => x.slug === slug); if (!a) return;
+      const md = await (await fetch(`./articles/${a.file}`)).text();
+      document.getElementById('detail-meta').textContent = `${a.categories.join(' · ')} — ${a.date}`;
+      document.getElementById('detail-title').textContent = a.title;
+      document.getElementById('detail-body').innerHTML = marked.parse(md);
+      document.getElementById('list-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+      history.pushState({}, '', `?article=${slug}`);
+    }
+    function showList() {
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('list-view').classList.remove('hidden');
+      history.pushState({}, '', location.pathname);
+    }
+    function setCat(c) { cat = c; showList(); renderCats(); renderList(); }
+    document.getElementById('search').addEventListener('input', e => { q = e.target.value.toLowerCase(); renderList(); });
+    boot();
+  </script>
+</body>
+</html>
