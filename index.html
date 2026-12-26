@@ -1,0 +1,56 @@
+# 1. Créer le sous-dossier articles
+New-Item -ItemType Directory -Path ".\articles" -Force | Out-Null
+
+# 2. Créer vercel.json
+@'
+{
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/articles/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+    }
+  ]
+}
+'@ | Set-Content -Path ".\vercel.json" -Encoding UTF8
+
+# 3. Créer articles.json
+@'
+[
+  {
+    "slug": "ad-entra-id-tiering",
+    "title": "Architecture Active Directory & Entra ID : isolation Tier 0/1/2",
+    "date": "26 décembre 2026",
+    "categories": ["Active Directory", "Entra ID", "Cybersécurité"],
+    "summary": "Comment structurer une forêt AD multi-filiales, déployer des PAW et réduire la surface d'attaque sans casser l'exploitation quotidienne.",
+    "file": "ad-entra-id-tiering.md"
+  },
+  {
+    "slug": "powershell-idempotent-audit",
+    "title": "Automatiser ses audits AD avec PowerShell idempotent (.psd1 & -WhatIf)",
+    "date": "20 décembre 2026",
+    "categories": ["PowerShell", "Automatisation"],
+    "summary": "Séparer la configuration de la logique d'exécution avec des fichiers .psd1, des logs JSONL et des manifestes SHA-256.",
+    "file": "powershell-idempotent-audit.md"
+  }
+]
+'@ | Set-Content -Path ".\articles.json" -Encoding UTF8
+
+# 4. Créer le premier article Markdown
+@'
+En infrastructure hybride, la sécurité d'un domaine Active Directory repose avant tout sur la **séparation des privilèges**.
+
+## 1. Pourquoi isoler le Tier 0 ?
+Les contrôleurs de domaine, serveurs AD CS et comptes `Domain Admins` ne doivent jamais s'authentifier depuis un poste utilisateur standard.
+
+## 2. Bonnes pratiques clés
+- Mettre en place des **PAW (Privileged Access Workstations)** dédiées au Tier 0.
+- Utiliser des **gMSA** pour les services et éliminer les mots de passe statiques.
+- Auditer régulièrement la posture avec **PingCastle** et corréler les événements dans **Wazuh**.
+
+> La sécurité reproductible commence par un modèle simple et documenté.
+'@ | Set-Content -Path ".\articles\ad-entra-id-tiering.md" -Encoding UTF8
+
+# 5. Créer le fichier index.html vide et l'ouvrir dans le Bloc-notes pour coller le code HTML
+New-Item -ItemType File -Path ".\index.html" -Force | Out-Null
+notepad ".\index.html"

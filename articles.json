@@ -1,0 +1,18 @@
+﻿[
+  {
+    "slug": "ad-entra-id-tiering",
+    "title": "Architecture Active Directory & Entra ID : isolation Tier 0/1/2",
+    "date": "26 décembre 2026",
+    "categories": ["Active Directory", "Entra ID", "Cybersécurité"],
+    "summary": "Comment structurer une forêt AD multi-filiales, déployer des PAW et réduire la surface d'attaque sans casser l'exploitation quotidienne.",
+    "file": "ad-entra-id-tiering.md"
+  },
+  {
+    "slug": "powershell-idempotent-audit",
+    "title": "Automatiser ses audits AD avec PowerShell idempotent (.psd1 & -WhatIf)",
+    "date": "20 décembre 2026",
+    "categories": ["PowerShell", "Automatisation"],
+    "summary": "Séparer la configuration de la logique d'exécution avec des fichiers .psd1, des logs JSONL et des manifestes SHA-256.",
+    "file": "powershell-idempotent-audit.md"
+  }
+]
