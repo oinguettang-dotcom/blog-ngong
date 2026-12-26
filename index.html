@@ -3,31 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog Technique — OI NGUETTA NGUETTA</title>
+  <title>Blog Technique — NGONG</title>
   <meta name="description" content="Articles techniques, labs et veille sur Active Directory, Entra ID, Azure, cybersécurité et automatisation." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: { surface: '#F7F5F4', burgundy: '#6B162C', gold: '#B38B22', ink: '#1A181B', muted: '#5E565B', line: '#E6E1DF' },
-          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] }
+          colors: {
+            surface: '#F7F5F4',
+            burgundy: '#6B162C',
+            gold: '#B38B22',
+            ink: '#1A181B',
+            muted: '#5E565B',
+            line: '#E6E1DF'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
         }
       }
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <link rel="icon" type="image/png" href="./assets/logo-ngong.png" />
+  <link rel="apple-touch-icon" href="./assets/logo-ngong.png" />
+
+  <style>
+    .article-body h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #E6E1DF;
+      color: #1A181B;
+    }
+    .article-body h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: #6B162C;
+    }
+    .article-body p, .article-body li {
+      line-height: 1.75;
+      color: #363034;
+    }
+    .article-body ul, .article-body ol {
+      padding-left: 1.4rem;
+      list-style-type: disc;
+    }
+    .article-body code:not(pre code) {
+      background: #F7F5F4;
+      color: #6B162C;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.3rem;
+      font-size: 0.88em;
+    }
+    .article-body pre {
+      background: #1A181B;
+      color: #F7F5F4;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      border: 1px solid #2e2a2d;
+    }
+    .article-body blockquote {
+      border-left: 3px solid #B38B22;
+      padding-left: 1rem;
+      color: #5E565B;
+      font-style: italic;
+    }
+  </style>
 </head>
 <body class="bg-white text-ink antialiased">
   <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="#" onclick="showList();return false;" class="font-display text-sm font-semibold uppercase tracking-[0.16em] hover:text-burgundy">Blog · OI NGUETTA NGUETTA</a>
+      <a href="#" onclick="showList();return false;" class="flex items-center gap-3">
+        <img src="./assets/logo-ngong.png" alt="Logo NGONG" class="h-9 w-9 rounded-lg object-cover shadow-sm" />
+        <span class="font-display text-base font-bold tracking-wider text-burgundy">
+          NGONG <span class="text-xs font-medium tracking-normal text-muted">| BLOG</span>
+        </span>
+      </a>
       <nav class="flex items-center gap-6 text-sm text-muted">
         <a href="#" onclick="showList();return false;" class="hover:text-ink">Articles</a>
-        <a href="https://portfolio-ngong.vercel.app/" class="rounded-full border border-burgundy/40 px-4 py-1.5 text-burgundy hover:bg-burgundy hover:text-white">← Portfolio</a>
+        <a href="https://portfolio-ngong.vercel.app/" class="rounded-full border border-burgundy/40 px-4 py-1.5 text-burgundy hover:bg-burgundy hover:text-white transition-all">← Portfolio</a>
       </nav>
     </div>
   </header>
@@ -40,13 +111,15 @@
           <h1 class="font-display text-3xl font-semibold mb-8">Cloud Hybride, Cybersécurité &amp; Automatisation</h1>
           <div id="articles-list" class="space-y-6"></div>
         </section>
-        <article id="detail-view" class="hidden rounded-2xl border border-line bg-white p-8">
+
+        <article id="detail-view" class="hidden rounded-2xl border border-line bg-white p-8 shadow-sm">
           <button onclick="showList()" class="mb-5 text-sm font-medium text-burgundy hover:underline">← Retour aux articles</button>
           <div id="detail-meta" class="mb-3 text-xs uppercase tracking-wider text-muted"></div>
           <h1 id="detail-title" class="font-display text-3xl font-semibold mb-6"></h1>
-          <div id="detail-body" class="space-y-4 leading-relaxed text-ink/90"></div>
+          <div id="detail-body" class="article-body space-y-4"></div>
         </article>
       </div>
+
       <aside class="lg:col-span-4 space-y-6">
         <div class="rounded-2xl border border-line bg-surface p-6">
           <h2 class="font-display text-sm font-semibold uppercase tracking-wider mb-3">Rechercher</h2>
@@ -63,6 +136,13 @@
       </aside>
     </div>
   </main>
+
+  <footer class="border-t border-line py-8 mt-12">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-3 px-6 text-xs font-display tracking-wider text-muted">
+      <span class="font-semibold text-ink">OI NGUETTA NGUETTA</span>
+      <span>Cloud · Infrastructure · Cybersécurité · AFRIKA NT</span>
+    </div>
+  </footer>
 
   <script>
     let articles = [], cat = 'all', q = '';
@@ -86,7 +166,7 @@
     function renderList() {
       const rows = articles.filter(a => (cat==='all'||a.categories.includes(cat)) && (!q || (a.title+a.summary+a.categories.join(' ')).toLowerCase().includes(q)));
       document.getElementById('articles-list').innerHTML = rows.length ? rows.map(a =>
-        `<article class="rounded-2xl border border-line bg-surface p-7"><div class="text-xs font-semibold uppercase text-burgundy mb-2">${a.categories.join(' · ')} · <span class="text-muted font-normal">${a.date}</span></div><h2 class="font-display text-xl font-semibold mb-2"><a href="?article=${a.slug}" onclick="openArticle('${a.slug}');return false;" class="hover:text-burgundy">${a.title}</a></h2><p class="text-sm text-muted mb-4">${a.summary}</p><a href="?article=${a.slug}" onclick="openArticle('${a.slug}');return false;" class="text-sm font-semibold text-burgundy hover:underline">Lire l'article »</a></article>`
+        `<article class="rounded-2xl border border-line bg-surface p-7 transition-all hover:border-burgundy/40"><div class="text-xs font-semibold uppercase text-burgundy mb-2">${a.categories.join(' · ')} · <span class="text-muted font-normal">${a.date}</span></div><h2 class="font-display text-xl font-semibold mb-2"><a href="?article=${a.slug}" onclick="openArticle('${a.slug}');return false;" class="hover:text-burgundy">${a.title}</a></h2><p class="text-sm text-muted mb-4">${a.summary}</p><a href="?article=${a.slug}" onclick="openArticle('${a.slug}');return false;" class="text-sm font-semibold text-burgundy hover:underline">Lire l'article »</a></article>`
       ).join('') : '<p class="text-sm text-muted">Aucun article trouvé.</p>';
     }
     async function openArticle(slug) {
@@ -98,6 +178,7 @@
       document.getElementById('list-view').classList.add('hidden');
       document.getElementById('detail-view').classList.remove('hidden');
       history.pushState({}, '', `?article=${slug}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function showList() {
       document.getElementById('detail-view').classList.add('hidden');
