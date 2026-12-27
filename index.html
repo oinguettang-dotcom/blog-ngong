@@ -85,6 +85,26 @@
       color: #5E565B;
       font-style: italic;
     }
+    .article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+.article-body th,
+.article-body td {
+  border: 1px solid #E6E1DF;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+.article-body th {
+  background: #F7F5F4;
+  color: #6B162C;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+}
   </style>
 </head>
 <body class="bg-white text-ink antialiased">
@@ -146,12 +166,21 @@
 
   <script>
     let articles = [], cat = 'all', q = '';
-    async function boot() {
-      articles = await (await fetch('./articles.json')).json();
-      renderCats(); renderRecent(); renderList();
-      const s = new URLSearchParams(location.search).get('article');
-      if (s) openArticle(s);
-    }
+   async function boot() {
+  try {
+    const res = await fetch('./articles.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    articles = await res.json();
+    renderCats();
+    renderRecent();
+    renderList();
+    const s = new URLSearchParams(location.search).get('article');
+    if (s) openArticle(s);
+  } catch (err) {
+    document.getElementById('articles-list').innerHTML =
+      `<p class="text-sm text-burgundy">Erreur de chargement de articles.json : ${err.message}</p>`;
+  }
+}
     function renderCats() {
       const set = new Set(articles.flatMap(a => a.categories));
       document.getElementById('cats').innerHTML = ['all', ...set].map(c =>
