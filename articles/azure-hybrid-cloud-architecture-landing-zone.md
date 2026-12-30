@@ -1,5 +1,7 @@
 # Concevoir une architecture Azure Hybrid Cloud : réseau, identité, gouvernance et exploitation
 
+![Infographie : Azure Hybrid Cloud : architecture cible](../assets/articles/azure-hybrid-cloud-architecture-landing-zone.svg)
+
 **Oi Nguetta · 30 décembre 2026 · Niveau avancé**
 
 ## Le Cloud hybride est un modèle d’exploitation
