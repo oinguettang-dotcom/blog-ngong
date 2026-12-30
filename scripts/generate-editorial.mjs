@@ -6,10 +6,11 @@ const indexPath = path.join(root, "articles.json");
 const topicsPath = path.join(root, "editorial/topics.json");
 const language = process.env.EDITORIAL_LANGUAGE || "fr";
 const topicOverride = process.env.EDITORIAL_TOPIC?.trim();
-const model = process.env.OPENAI_MODEL || "gpt-6";
+const model = process.env.OPENAI_MODEL;
 const apiKey = process.env.OPENAI_API_KEY;
 
 if (!apiKey) throw new Error("Missing OPENAI_API_KEY secret.");
+if (!model) throw new Error("Set the OPENAI_MODEL repository variable to a model enabled for your API account.");
 
 const topicsConfig = JSON.parse(await fs.readFile(topicsPath, "utf8"));
 const topics = topicsConfig.themes;
