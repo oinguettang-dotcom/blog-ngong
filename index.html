@@ -211,6 +211,15 @@
       document.getElementById('detail-meta').textContent = `${a.categories.join(' · ')} — ${a.date}`;
       document.getElementById('detail-title').textContent = a.title;
       document.getElementById('detail-body').innerHTML = marked.parse(md);
+      document.title = `${a.title} — Oi Nguetta | Blog technique`;
+      let description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute('content', a.seo?.description || a.summary || 'Article technique — Oi Nguetta');
+      let ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', a.title);
+      let ogDescription = document.querySelector('meta[property="og:description"]');
+      if (ogDescription) ogDescription.setAttribute('content', a.seo?.description || a.summary || '');
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', `https://blog-ngong.vercel.app/?article=${encodeURIComponent(slug)}`);
       document.getElementById('list-view').classList.add('hidden');
       document.getElementById('detail-view').classList.remove('hidden');
       history.pushState({}, '', `?article=${encodeURIComponent(slug)}`);
