@@ -1,5 +1,7 @@
 # Superviser une infrastructure hybride : Zabbix, Grafana et Azure Monitor sans perdre le contexte
 
+![Infographie : Supervision : du signal au service](../assets/articles/supervision-infrastructure-hybride-zabbix-grafana-azure-monitor.svg)
+
 **Oi Nguetta · 30 décembre 2026 · Niveau avancé**
 
 ## La supervision doit expliquer l’impact
