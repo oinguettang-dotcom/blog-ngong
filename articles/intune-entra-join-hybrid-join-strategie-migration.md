@@ -1,5 +1,7 @@
 # Microsoft Intune : choisir entre Entra Join et Hybrid Join pour son parc Windows
 
+![Infographie : Intune : choisir le modèle de jonction](../assets/articles/intune-entra-join-hybrid-join-strategie-migration.svg)
+
 **Oi Nguetta · 30 décembre 2026 · Niveau intermédiaire à avancé**
 
 ## Deux modèles, des dépendances différentes
