@@ -1,5 +1,37 @@
 [
   {
+    "slug": "microsoft-entra-connect-sync-anticiper-evolutions",
+    "title": "Microsoft Entra Connect Sync : pourquoi anticiper les évolutions ?",
+    "date": "30 décembre 2026",
+    "categories": [
+      "Microsoft Entra ID",
+      "Active Directory",
+      "Cloud hybride",
+      "Cybersécurité"
+    ],
+    "summary": "Inventaire, versions, méthodes d'authentification, tests de mise à jour et plan de retour arrière pour sécuriser la synchronisation des identités hybrides.",
+    "file": "microsoft-entra-connect-sync-anticiper-evolutions.md",
+    "status": "published",
+    "seo": {
+      "title": "Microsoft Entra Connect Sync : anticiper les évolutions",
+      "description": "Comment inventorier, maintenir et faire évoluer Entra Connect Sync pour sécuriser la synchronisation des identités hybrides.",
+      "keywords": [
+        "Microsoft Entra Connect Sync",
+        "Microsoft Entra ID",
+        "Active Directory",
+        "Cloud hybride"
+      ]
+    },
+    "visual_brief": "Schéma de synchronisation entre Active Directory et Entra ID avec les contrôles d'anticipation.",
+    "image": "assets/articles/microsoft-entra-connect-sync-anticiper-evolutions.svg",
+    "sources": [
+      "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-azure-ad-connect",
+      "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history",
+      "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites",
+      "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-staging-server"
+    ]
+  },
+  {
     "slug": "active-directory-tiering-paw-privileged-access",
     "title": "Sécuriser Active Directory : concevoir un modèle Tier 0/1/2 et déployer des PAW",
     "date": "30 décembre 2026",
