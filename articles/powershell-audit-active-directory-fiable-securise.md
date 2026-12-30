@@ -1,5 +1,7 @@
 # Construire un audit Active Directory fiable avec PowerShell : périmètre, preuves et rapports
 
+![Infographie : Audit Active Directory avec PowerShell](../assets/articles/powershell-audit-active-directory-fiable-securise.svg)
+
 **Oi Nguetta · 30 décembre 2026 · Niveau intermédiaire à avancé**
 
 ## Un audit commence par une question précise
