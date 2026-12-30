@@ -35,6 +35,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_IMAGE_MODEL: ${{ vars.OPENAI_IMAGE_MODEL }}
           EDITORIAL_LANGUAGE: ${{ vars.EDITORIAL_LANGUAGE }}
           EDITORIAL_TOPIC: ${{ inputs.topic }}
         run: node scripts/generate-editorial.mjs
