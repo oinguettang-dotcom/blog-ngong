@@ -64,6 +64,3 @@ jobs:
             - Change `status: draft` to `status: published` only after approval.
 
             This PR does not publish to LinkedIn automatically.
-          labels: |
-            editorial
-            content-review
