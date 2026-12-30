@@ -1,5 +1,7 @@
 # Sécuriser Active Directory : concevoir un modèle Tier 0/1/2 et déployer des PAW
 
+![Infographie : Active Directory : modèle de tiering](../assets/articles/active-directory-tiering-paw-privileged-access.svg)
+
 **Oi Nguetta · 30 décembre 2026 · Niveau avancé**
 
 ## Pourquoi le tiering est essentiel
