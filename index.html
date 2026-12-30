@@ -175,7 +175,7 @@
   try {
     const res = await fetch('./articles.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    articles = await res.json();
+    articles = (await res.json()).filter(a => a.status !== "draft" && a.status !== "scheduled" && a.status !== "archived");
     renderCats();
     renderRecent();
     renderList();
