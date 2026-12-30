@@ -1,25 +1,188 @@
 [
   {
+    "slug": "active-directory-tiering-paw-privileged-access",
+    "title": "Sécuriser Active Directory : concevoir un modèle Tier 0/1/2 et déployer des PAW",
+    "date": "30 décembre 2026",
+    "categories": [
+      "Active Directory",
+      "Cybersécurité",
+      "Architecture"
+    ],
+    "summary": "Classer les actifs selon leur niveau de privilège, protéger le plan de contrôle d’identité et organiser les postes d’administration dédiés.",
+    "file": "active-directory-tiering-paw-privileged-access.md",
+    "status": "published",
+    "seo": {
+      "title": "Sécuriser Active Directory : modèle Tier 0/1/2 et PAW",
+      "description": "Classer les actifs selon leur niveau de privilège et protéger le plan de contrôle d’identité.",
+      "keywords": [
+        "Active Directory",
+        "Cybersécurité",
+        "Architecture"
+      ]
+    },
+    "visual_brief": "Schéma des trois niveaux Tier 0, Tier 1 et Tier 2 avec PAW dédiées.",
+    "image": "",
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model",
+      "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model"
+    ]
+  },
+  {
+    "slug": "azure-hybrid-cloud-architecture-landing-zone",
+    "title": "Concevoir une architecture Azure Hybrid Cloud : réseau, identité, gouvernance et exploitation",
+    "date": "30 décembre 2026",
+    "categories": [
+      "Azure",
+      "Cloud hybride",
+      "Architecture"
+    ],
+    "summary": "Les décisions structurantes pour relier un SI local à Azure : landing zone, connectivité, identité, gouvernance, supervision et continuité.",
+    "file": "azure-hybrid-cloud-architecture-landing-zone.md",
+    "status": "published",
+    "seo": {
+      "title": "Architecture Azure Hybrid Cloud et landing zone",
+      "description": "Concevoir connectivité, identité, gouvernance et supervision d’une architecture hybride Azure.",
+      "keywords": [
+        "Azure",
+        "Cloud hybride",
+        "Architecture"
+      ]
+    },
+    "visual_brief": "Architecture datacenter, VPN ou ExpressRoute, hub-spoke Azure, Entra ID, Azure Arc et Azure Monitor.",
+    "image": "",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
+      "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview",
+      "https://learn.microsoft.com/en-us/azure/azure-monitor/enterprise-monitoring-architecture"
+    ]
+  },
+  {
+    "slug": "intune-entra-join-hybrid-join-strategie-migration",
+    "title": "Microsoft Intune : choisir entre Entra Join et Hybrid Join pour son parc Windows",
+    "date": "30 décembre 2026",
+    "categories": [
+      "Microsoft Intune",
+      "Entra ID",
+      "Modern Workplace"
+    ],
+    "summary": "Une grille de décision pour les nouveaux postes, les appareils existants et les applications qui dépendent encore d’Active Directory.",
+    "file": "intune-entra-join-hybrid-join-strategie-migration.md",
+    "status": "published",
+    "seo": {
+      "title": "Intune : Entra Join ou Hybrid Join",
+      "description": "Choisir le modèle de jonction Windows selon les dépendances AD et la stratégie de gestion Intune.",
+      "keywords": [
+        "Microsoft Intune",
+        "Entra ID",
+        "Modern Workplace"
+      ]
+    },
+    "visual_brief": "Infographie comparant Entra Join et Hybrid Join : identité, Intune, dépendances AD et critères de choix.",
+    "image": "",
+    "sources": [
+      "https://learn.microsoft.com/en-us/entra/identity/devices/device-join-plan",
+      "https://learn.microsoft.com/en-us/entra/identity/devices/how-to-hybrid-join",
+      "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd"
+    ]
+  },
+  {
+    "slug": "powershell-audit-active-directory-fiable-securise",
+    "title": "Construire un audit Active Directory fiable avec PowerShell : périmètre, preuves et rapports",
+    "date": "30 décembre 2026",
+    "categories": [
+      "PowerShell",
+      "Active Directory",
+      "Automatisation"
+    ],
+    "summary": "Une approche reproductible pour auditer les comptes, groupes privilégiés, ordinateurs et délégations sans modifier l’annuaire.",
+    "file": "powershell-audit-active-directory-fiable-securise.md",
+    "status": "published",
+    "seo": {
+      "title": "Audit Active Directory avec PowerShell",
+      "description": "Collecte en lecture seule, preuves structurées et rapports reproductibles pour auditer Active Directory.",
+      "keywords": [
+        "PowerShell",
+        "Active Directory",
+        "Automatisation"
+      ]
+    },
+    "visual_brief": "Pipeline PowerShell en lecture seule : collecte, validation, rapport et archivage.",
+    "image": "",
+    "sources": [
+      "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser",
+      "https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount",
+      "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adgroupmember"
+    ]
+  },
+  {
+    "slug": "supervision-infrastructure-hybride-zabbix-grafana-azure-monitor",
+    "title": "Superviser une infrastructure hybride : Zabbix, Grafana et Azure Monitor sans perdre le contexte",
+    "date": "30 décembre 2026",
+    "categories": [
+      "Supervision",
+      "Zabbix",
+      "Grafana",
+      "Azure Monitor"
+    ],
+    "summary": "Une architecture cohérente pour corréler disponibilité, performance, journaux, réseau et santé des serveurs locaux et cloud.",
+    "file": "supervision-infrastructure-hybride-zabbix-grafana-azure-monitor.md",
+    "status": "published",
+    "seo": {
+      "title": "Supervision hybride avec Zabbix, Grafana et Azure Monitor",
+      "description": "Structurer la supervision hybride avec des outils complémentaires et des alertes actionnables.",
+      "keywords": [
+        "Supervision",
+        "Zabbix",
+        "Grafana",
+        "Azure Monitor"
+      ]
+    },
+    "visual_brief": "Architecture multi-couches : agents, SNMP, Zabbix, Prometheus, Grafana, Azure Arc et Azure Monitor.",
+    "image": "",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/azure-arc/servers/cloud-native/monitor-alerts",
+      "https://learn.microsoft.com/en-us/azure/networking/design-guide/monitor",
+      "https://learn.microsoft.com/en-us/azure/azure-monitor/best-practices-vm",
+      "https://www.zabbix.com/documentation/current/en/manual",
+      "https://prometheus.io/docs/introduction/overview/"
+    ]
+  },
+  {
     "slug": "ad-entra-id-tiering",
     "title": "Architecture Active Directory & Entra ID : isolation Tier 0/1/2",
     "date": "26 décembre 2026",
-    "categories": ["Active Directory", "Entra ID", "Cybersécurité"],
+    "categories": [
+      "Active Directory",
+      "Entra ID",
+      "Cybersécurité"
+    ],
     "summary": "Comment structurer une forêt AD multi-filiales, déployer des PAW et réduire la surface d'attaque sans casser l'exploitation quotidienne.",
-    "file": "ad-entra-id-tiering.md"
+    "file": "ad-entra-id-tiering.md",
+    "status": "published"
   },
   {
     "slug": "powershell-idempotent-audit",
     "title": "Automatiser ses audits AD avec PowerShell idempotent (.psd1 & -WhatIf)",
     "date": "20 décembre 2026",
-    "categories": ["PowerShell", "Automatisation"],
+    "categories": [
+      "PowerShell",
+      "Automatisation"
+    ],
     "summary": "Séparer la configuration de la logique d'exécution avec des fichiers .psd1, des logs JSONL et des manifestes SHA-256.",
-    "file": "powershell-idempotent-audit.md"
+    "file": "powershell-idempotent-audit.md",
+    "status": "published"
   },
   {
     "slug": "microsoft-intune-windows-entra-hybrid-join",
     "title": "Microsoft Entra Join et Microsoft Entra hybrid join",
     "date": "26 décembre 2026",
-    "categories": ["Hybrid","Entra ID","Intune"],
-    "summary": "fournit un modèle de déploiement et d’exploitation pour un parc Windows mêlant les deux modes d’identité.",
-    "file": "microsoft_intune_windows_entra_et_hybrid_join.md"
+    "categories": [
+      "Hybrid",
+      "Entra ID",
+      "Intune"
+    ],
+    "summary": "Modèle de déploiement et d’exploitation pour un parc Windows mêlant les deux modes d’identité.",
+    "file": "microsoft_intune_windows_entra_et_hybrid_join.md",
+    "status": "published"
   }
+]
