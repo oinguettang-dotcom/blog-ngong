@@ -8,6 +8,8 @@ Une évolution des mécanismes d'authentification, des prérequis techniques, de
 
 L'enjeu n'est donc pas simplement d'installer une mise à jour lorsqu'elle devient obligatoire. Il s'agit de connaître son environnement, de comprendre les dépendances et de préparer un changement maîtrisé.
 
+![Architecture de synchronisation entre Active Directory local, Entra Connect et Microsoft Entra ID](../assets/articles/entra-connect-architecture-hybride.svg)
+
 ## 1. Pourquoi ce composant mérite une attention particulière
 
 Dans une architecture hybride, Entra Connect Sync participe au cycle de vie des identités : création, mise à jour et synchronisation des objets selon les règles configurées. Une interruption ou une mauvaise configuration peut retarder la propagation des changements d'identité et compliquer les opérations d'administration.
@@ -49,6 +51,8 @@ Quelques questions de contrôle :
 - Les scénarios de continuité et de récupération ont-ils été testés ?
 
 Une synchronisation saine ne garantit pas à elle seule que l'authentification cloud fonctionne correctement. Supervisez séparément les deux chaînes.
+
+![Cycle de maintenance : inventorier, vérifier, tester et déployer](../assets/articles/entra-connect-cycle-maintenance.svg)
 
 ## 5. Tester les mises à jour dans un environnement maîtrisé
 
