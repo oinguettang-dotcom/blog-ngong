@@ -1,2 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://blog-ngong.vercel.app/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://blog-ngong.vercel.app/</loc></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=active-directory-tiering-paw-privileged-access</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=azure-hybrid-cloud-architecture-landing-zone</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=intune-entra-join-hybrid-join-strategie-migration</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=powershell-audit-active-directory-fiable-securise</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=supervision-infrastructure-hybride-zabbix-grafana-azure-monitor</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=ad-entra-id-tiering</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=powershell-idempotent-audit</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=microsoft-intune-windows-entra-hybrid-join</loc><lastmod>2026-12-30</lastmod></url>
+</urlset>
