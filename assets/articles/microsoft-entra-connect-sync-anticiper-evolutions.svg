@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A181B"/><stop offset="1" stop-color="#3A202A"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><circle cx="1060" cy="80" r="190" fill="#6B162C" opacity=".5"/>
+<text x="76" y="92" fill="#D9B95B" font-family="Arial,sans-serif" font-size="22" letter-spacing="5">NGONG / HYBRID IDENTITY</text>
+<text x="76" y="165" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="40" font-weight="700">Microsoft Entra Connect Sync</text>
+<text x="76" y="215" fill="#D9B95B" font-family="Arial,sans-serif" font-size="26">Anticiper les évolutions, maîtriser le changement</text>
+<rect x="90" y="300" width="300" height="150" rx="18" fill="#FFFFFF"/><text x="240" y="355" text-anchor="middle" fill="#6B162C" font-family="Arial,sans-serif" font-size="24" font-weight="700">ACTIVE DIRECTORY</text><text x="240" y="397" text-anchor="middle" fill="#5E565B" font-family="Arial,sans-serif" font-size="19">Forêts · Identités</text>
+<path d="M410 375 H780" stroke="#D9B95B" stroke-width="5" stroke-linecap="round"/><path d="M755 355 L780 375 L755 395" fill="none" stroke="#D9B95B" stroke-width="5"/>
+<rect x="810" y="300" width="300" height="150" rx="18" fill="#FFFFFF"/><text x="960" y="355" text-anchor="middle" fill="#6B162C" font-family="Arial,sans-serif" font-size="24" font-weight="700">ENTRA ID</text><text x="960" y="397" text-anchor="middle" fill="#5E565B" font-family="Arial,sans-serif" font-size="19">Microsoft 365 · Azure</text>
+<rect x="110" y="500" width="980" height="72" rx="14" fill="#6B162C" stroke="#B38B22" stroke-width="2"/>
+<text x="600" y="545" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="22" font-weight="700">INVENTORIER  ·  VÉRIFIER  ·  TESTER  ·  DOCUMENTER</text>
+<text x="76" y="630" fill="#FFFFFF" opacity=".8" font-family="Arial,sans-serif" font-size="18">Designing. Securing. Transforming.</text><text x="1124" y="630" text-anchor="end" fill="#D9B95B" font-family="Arial,sans-serif" font-size="18">OI NGUETTA</text></svg>
