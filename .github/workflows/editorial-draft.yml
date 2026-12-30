@@ -43,6 +43,9 @@ jobs:
       - name: Validate publication catalogue
         run: node scripts/validate-editorial.mjs
 
+      - name: Generate sitemap and RSS feed
+        run: node scripts/generate-seo.mjs
+
       - name: Open review pull request
         uses: peter-evans/create-pull-request@v7
         with:
