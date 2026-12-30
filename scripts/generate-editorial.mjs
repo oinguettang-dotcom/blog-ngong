@@ -106,6 +106,7 @@ const entry = {
   file:articleFile,status:"draft",language:draft.language,
   seo:{description:draft.description,keywords:draft.keywords},
   visual_brief:draft.visual_brief,
+  image:visualPath,
   sources:draft.sources
 };
 const updated = [entry,...existing.filter((item)=>item.slug!==slug)];
