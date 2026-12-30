@@ -16,7 +16,7 @@
     "file": "powershell-idempotent-audit.md"
   },
   {
-    "slug": "Guide Microsoft Intune pour Windows",
+    "slug": "microsoft-intune-windows-entra-hybrid-join",
     "title": "Microsoft Entra Join et Microsoft Entra hybrid join",
     "date": "26 décembre 2026",
     "categories": ["Hybrid","Entra ID","Intune"],
