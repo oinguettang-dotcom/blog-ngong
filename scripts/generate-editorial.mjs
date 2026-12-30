@@ -84,7 +84,22 @@ await fs.mkdir(path.join(root,"assets/articles"),{recursive:true});
 const sourceBlock = draft.sources.map((s)=>`- [${s.title}](${s.url}) — ${s.type}`).join("\n");
 const article = `<!-- Editorial status: draft. Verify all technical claims and sources before publishing. -->\n\n${draft.article_markdown.trim()}\n\n## Références\n\n${sourceBlock}\n`;
 await fs.writeFile(path.join(articleDir,articleFile),article,"utf8");
-await fs.writeFile(path.join(linkedinDir,`${slug}.md`),`# LinkedIn — ${draft.title}\n\n${draft.linkedin_post.trim()}\n\n---\n\nArticle : [ARTICLE_URL]\n\n## Visual brief\n\n${draft.visual_brief.trim()}\n`,"utf8");
+let visualPath = null;
+if (imageModel) {
+  const imagePrompt = `Create a professional 16:9 editorial infographic for an IT Infrastructure & Cloud Architect. Palette: burgundy #6B162C, gold #B38B22, white and charcoal. Topic: ${draft.title}. Art direction: ${draft.visual_brief}. Keep text minimal and legible. Do not invent metrics, dates, versions, CVEs or claims. No logos or watermarks.`;
+  const imageResponse = await fetch("https://api.openai.com/v1/images/generations", {
+    method:"POST",
+    headers:{"Authorization":`Bearer ${apiKey}`,"Content-Type":"application/json"},
+    body:JSON.stringify({model:imageModel,prompt:imagePrompt,size:"1536x1024",n:1})
+  });
+  if (!imageResponse.ok) throw new Error(`Image API error ${imageResponse.status}: ${(await imageResponse.text()).slice(0,800)}`);
+  const imagePayload = await imageResponse.json();
+  const imageBase64 = imagePayload.data?.[0]?.b64_json;
+  if (!imageBase64) throw new Error("Image API did not return a base64 image.");
+  visualPath = `assets/articles/${slug}.png`;
+  await fs.writeFile(path.join(root,visualPath),Buffer.from(imageBase64,"base64"));
+}
+await fs.writeFile(path.join(linkedinDir,`${slug}.md`),`# LinkedIn — ${draft.title}\n\n${draft.linkedin_post.trim()}\n\n---\n\nArticle : [ARTICLE_URL]\n\n## Visual brief\n\n${draft.visual_brief.trim()}\n\n${visualPath ? `Visuel généré : ../../${visualPath}` : "Visuel non généré : configurez OPENAI_IMAGE_MODEL pour activer la génération automatique."}\n`,"utf8");
 
 const entry = {
   slug,title:draft.title,date,categories:draft.categories,summary:draft.summary,
