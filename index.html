@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog Technique — NGONG</title>
-  <meta name="description" content="Articles techniques, labs et veille sur Active Directory, Entra ID, Azure, cybersécurité et automatisation." />
+  <meta name="description" content="Articles techniques, tutoriels, labs et veille sur Active Directory, Entra ID, Azure, cybersécurité, infrastructure et automatisation — Oi Nguetta." />
+  <link rel="canonical" href="https://blog-ngong.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog technique — Oi Nguetta" />
+  <meta property="og:description" content="Cloud hybride, infrastructures IT, cybersécurité et automatisation." />
+  <meta property="og:url" content="https://blog-ngong.vercel.app/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -170,7 +175,7 @@
   try {
     const res = await fetch('./articles.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    articles = await res.json();
+    articles = (await res.json()).filter(a => a.status !== "draft" && a.status !== "scheduled" && a.status !== "archived");
     renderCats();
     renderRecent();
     renderList();
@@ -200,13 +205,24 @@
     }
     async function openArticle(slug) {
       const a = articles.find(x => x.slug === slug); if (!a) return;
-      const md = await (await fetch(`./articles/${a.file}`)).text();
+      const response = await fetch(`./articles/${encodeURIComponent(a.file)}`);
+      if (!response.ok) { document.getElementById("detail-body").textContent = "Impossible de charger cet article."; return; }
+      const md = await response.text();
       document.getElementById('detail-meta').textContent = `${a.categories.join(' · ')} — ${a.date}`;
       document.getElementById('detail-title').textContent = a.title;
       document.getElementById('detail-body').innerHTML = marked.parse(md);
+      document.title = `${a.title} — Oi Nguetta | Blog technique`;
+      let description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute('content', a.seo?.description || a.summary || 'Article technique — Oi Nguetta');
+      let ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', a.title);
+      let ogDescription = document.querySelector('meta[property="og:description"]');
+      if (ogDescription) ogDescription.setAttribute('content', a.seo?.description || a.summary || '');
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', `https://blog-ngong.vercel.app/?article=${encodeURIComponent(slug)}`);
       document.getElementById('list-view').classList.add('hidden');
       document.getElementById('detail-view').classList.remove('hidden');
-      history.pushState({}, '', `?article=${slug}`);
+      history.pushState({}, '', `?article=${encodeURIComponent(slug)}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function showList() {

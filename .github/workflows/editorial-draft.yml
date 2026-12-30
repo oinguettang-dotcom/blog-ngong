@@ -1,0 +1,66 @@
+name: Editorial draft generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional editorial topic override"
+        required: false
+        type: string
+  schedule:
+    # 08:00 Africa/Abidjan (UTC), Monday / Wednesday / Friday
+    - cron: "0 8 * * 1,3,5"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: editorial-draft-generator
+  cancel-in-progress: false
+
+jobs:
+  generate-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate article and LinkedIn draft
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_IMAGE_MODEL: ${{ vars.OPENAI_IMAGE_MODEL }}
+          EDITORIAL_LANGUAGE: ${{ vars.EDITORIAL_LANGUAGE }}
+          EDITORIAL_TOPIC: ${{ inputs.topic }}
+        run: node scripts/generate-editorial.mjs
+
+      - name: Validate publication catalogue
+        run: node scripts/validate-editorial.mjs
+
+      - name: Generate sitemap and RSS feed
+        run: node scripts/generate-seo.mjs
+
+      - name: Open review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: editorial/draft-${{ github.run_id }}
+          delete-branch: true
+          title: "Editorial draft: scheduled article"
+          commit-message: "Create scheduled editorial draft"
+          body: |
+            ## Editorial draft ready for review
+
+            - Review technical accuracy and all source links.
+            - Review commands, security recommendations and rollback steps.
+            - Check the LinkedIn draft in `editorial/linkedin/`.
+            - Add and review an approved visual before publication.
+            - Change `status: draft` to `status: published` only after approval.
+
+            This PR does not publish to LinkedIn automatically.

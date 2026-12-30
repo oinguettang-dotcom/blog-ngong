@@ -1,0 +1,23 @@
+{
+  "themes": [
+    "Microsoft Azure architecture and operations",
+    "Active Directory, Microsoft Entra ID and hybrid identity",
+    "Microsoft 365, Intune and endpoint management",
+    "Cybersecurity, ANSSI, CIS Controls and Zero Trust",
+    "Windows Server, Hyper-V and enterprise infrastructure",
+    "Networking, Fortinet and segmentation",
+    "PowerShell, Ansible and infrastructure automation",
+    "Docker, DevOps and platform engineering",
+    "Zabbix, Grafana, Prometheus and observability",
+    "AI engineering, Copilot and IT automation"
+  ],
+  "cadence": "Monday, Wednesday, Friday at 08:00 Africa/Abidjan",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "default_language": "fr",
+  "author": "Oi Nguetta",
+  "positioning": "IT Infrastructure & Cloud Architect",
+  "tagline": "Designing. Securing. Transforming."
+}

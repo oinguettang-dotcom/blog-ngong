@@ -9,6 +9,23 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/articles.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://portfolio-ngong.vercel.app"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=600"
+        }
+      ]
     }
   ]
 }
