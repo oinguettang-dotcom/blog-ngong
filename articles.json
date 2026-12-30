@@ -21,7 +21,7 @@
       ]
     },
     "visual_brief": "Schéma des trois niveaux Tier 0, Tier 1 et Tier 2 avec PAW dédiées.",
-    "image": "",
+    "image": "assets/articles/active-directory-tiering-paw-privileged-access.svg",
     "sources": [
       "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model",
       "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model"
@@ -49,7 +49,7 @@
       ]
     },
     "visual_brief": "Architecture datacenter, VPN ou ExpressRoute, hub-spoke Azure, Entra ID, Azure Arc et Azure Monitor.",
-    "image": "",
+    "image": "assets/articles/azure-hybrid-cloud-architecture-landing-zone.svg",
     "sources": [
       "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
       "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview",
@@ -78,7 +78,7 @@
       ]
     },
     "visual_brief": "Infographie comparant Entra Join et Hybrid Join : identité, Intune, dépendances AD et critères de choix.",
-    "image": "",
+    "image": "assets/articles/intune-entra-join-hybrid-join-strategie-migration.svg",
     "sources": [
       "https://learn.microsoft.com/en-us/entra/identity/devices/device-join-plan",
       "https://learn.microsoft.com/en-us/entra/identity/devices/how-to-hybrid-join",
@@ -107,7 +107,7 @@
       ]
     },
     "visual_brief": "Pipeline PowerShell en lecture seule : collecte, validation, rapport et archivage.",
-    "image": "",
+    "image": "assets/articles/powershell-audit-active-directory-fiable-securise.svg",
     "sources": [
       "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser",
       "https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount",
@@ -138,7 +138,7 @@
       ]
     },
     "visual_brief": "Architecture multi-couches : agents, SNMP, Zabbix, Prometheus, Grafana, Azure Arc et Azure Monitor.",
-    "image": "",
+    "image": "assets/articles/supervision-infrastructure-hybride-zabbix-grafana-azure-monitor.svg",
     "sources": [
       "https://learn.microsoft.com/en-us/azure/azure-arc/servers/cloud-native/monitor-alerts",
       "https://learn.microsoft.com/en-us/azure/networking/design-guide/monitor",
