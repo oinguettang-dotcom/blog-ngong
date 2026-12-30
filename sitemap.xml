@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blog-ngong.vercel.app/</loc></url>
+  <url><loc>https://blog-ngong.vercel.app/?article=microsoft-entra-connect-sync-anticiper-evolutions</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog-ngong.vercel.app/?article=active-directory-tiering-paw-privileged-access</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog-ngong.vercel.app/?article=azure-hybrid-cloud-architecture-landing-zone</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog-ngong.vercel.app/?article=intune-entra-join-hybrid-join-strategie-migration</loc><lastmod>2026-12-30</lastmod></url>
