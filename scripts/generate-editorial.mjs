@@ -7,6 +7,7 @@ const topicsPath = path.join(root, "editorial/topics.json");
 const language = process.env.EDITORIAL_LANGUAGE || "fr";
 const topicOverride = process.env.EDITORIAL_TOPIC?.trim();
 const model = process.env.OPENAI_MODEL;
+const imageModel = process.env.OPENAI_IMAGE_MODEL;
 const apiKey = process.env.OPENAI_API_KEY;
 
 if (!apiKey) throw new Error("Missing OPENAI_API_KEY secret.");
@@ -78,6 +79,7 @@ const historyDir = path.join(root,"editorial/history");
 await fs.mkdir(articleDir,{recursive:true});
 await fs.mkdir(linkedinDir,{recursive:true});
 await fs.mkdir(historyDir,{recursive:true});
+await fs.mkdir(path.join(root,"assets/articles"),{recursive:true});
 
 const sourceBlock = draft.sources.map((s)=>`- [${s.title}](${s.url}) — ${s.type}`).join("\n");
 const article = `<!-- Editorial status: draft. Verify all technical claims and sources before publishing. -->\n\n${draft.article_markdown.trim()}\n\n## Références\n\n${sourceBlock}\n`;
